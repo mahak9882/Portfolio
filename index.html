@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahak Taneja | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">Mahak Taneja</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#internships">Internships</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="hero">
+    <h1>Hi, I'm <span class="highlight">Mahak</span> 👋</h1>
+    <p>BTech AI Student |Artificial Intelligence and Machine Learning Enthusiast | Full-Stack Developer </p>
+    <button onclick="scrollToSection('projects')">See My Work</button>
+  </div>
+
+  <section id="about" class="section fade-in">
+    <h2>About Me</h2>
+    <p>I am a BTech student specializing in Artificial Intelligence at Bennett University. Passionate about building intelligent systems and solving real-world problems with AI and full-stack development.</p>
+  </section>
+
+  <section id="education" class="section fade-in">
+    <h2>Education</h2>
+    <ul>
+      <li><strong>Bennett University (2023–2027):</strong> CGPA 9.76</li>
+      <li><strong>Nehru World School:</strong> 10th: 88%, 12th: 92.6%</li>
+    </ul>
+  </section>
+
+  <section id="skills" class="section fade-in">
+    <h2>Skills</h2>
+    <div class="tags">
+      <span>Python</span><span>C++</span><span>OOP</span><span>DSA</span><span>Flutter</span><span>AI/ML</span><span>Communication</span>
+    </div>
+  </section>
+
+  <section id="projects" class="section fade-in">
+    <h2>Projects</h2>
+    <ul>
+      <li><a href="https://github.com/mahak9882/Jebify">Jebify</a> – AI-powered finance app</li>
+      <li><a href="https://github.com/mahak9882/handWrittenDetector">Handwritten Detector</a> – AI + Python</li>
+      <li><a href="https://github.com/mahak9882/Nutrifndr">Nutrify</a> – Nutrition Flutter App</li>
+      <li><a href="https://github.com/mahak9882/DeepFake-FACECDETECTION-">DeepFake Detection</a> – CNN + OpenCV</li>
+    </ul>
+  </section>
+
+  <section id="certificates" class="section fade-in">
+    <h2>Certificates</h2>
+    <ul>
+      <li>Deep Learning - Coursera</li>
+      <li>Operating Systems - Google</li>
+      <li>Data Structures - UCSD</li>
+      <li>C++ Tutorial - W3Schools</li>
+    </ul>
+  </section>
+
+  <section id="internships" class="section fade-in">
+    <h2>Internships</h2>
+    <ul>
+      <li><strong>Infosys Springboard Virtual Internship 6.0</strong> – Selected for an 8-week program focused on real-world industry skills and learning experiences at Infosys.</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="section fade-in">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:mahaktaneja16@gmail.com">mahaktaneja16@gmail.com</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/mahak-taneja-84229630a" target="_blank">mahak-taneja</a></p>
+    <p>GitHub: <a href="https://github.com/mahak9882" target="_blank">mahak9882</a></p>
+    <p>LeetCode: <a href="https://leetcode.com/u/mahak30/" target="_blank">mahak30</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Mahak Taneja. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Scroll animation
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+</body>
+</html>
